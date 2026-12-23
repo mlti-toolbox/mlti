@@ -54,6 +54,9 @@ nonlcon_check = @(x) format4optim( ...
 % x_max = calculate_x_max(x0(4), x0(5), x0(6), data.f, data.Xprobe);
 % [~, err] = checkGradients(@(x) obj_fun(x, x_max), x0, options, "Display","on");
 % [~, constraint_err] = checkGradients(nonlcon_check, x0, options, "Display","on");
+
+% normalize x0
+x0(8:10) = x0(8:10)/norm(x0(8:10));
 err = NaN;
 constraint_err = NaN;
 [x,fval,exitflag,output,lambda] = fmincon( ...
