@@ -132,8 +132,8 @@ if nargin < 3 || isempty(options)
         SpecifyConstraintGradient=true, ...
         FiniteDifferenceType="central", ...
         StepTolerance=1e-10, FunctionTolerance=1e-10, ...
-        MaxFunctionEvaluations=1500, Algorithm="sqp", InitTrustRegionRadius=1e-6);%,...
-        % EnableFeasibilityMode=true, SubproblemAlgorithm="cg");
+        MaxFunctionEvaluations=1500, Algorithm="sqp", InitTrustRegionRadius=1e-6, ...
+        EnableFeasibilityMode=true, SubproblemAlgorithm="cg");
 end
 
 obj_fun = @(x, x_max) format4optim( ...
@@ -167,9 +167,9 @@ err = [];
 constraint_err = [];
 
 % normalize x0
-for i = 0:4
-    x0([43+i,48+i,53+i]) = x0([43+i,48+i,53+i])/norm(x0([43+i,48+i,53+i]));
-end
+% for i = 0:4
+%     x0([43+i,48+i,53+i]) = x0([43+i,48+i,53+i])/norm(x0([43+i,48+i,53+i]));
+% end
 
 lb_lnk = -1.51; ub_lnk = 6.93;
 lb_lnC = -0.387; ub_lnC = 2.01;
@@ -182,7 +182,7 @@ lb = [lb_lnk*N1s; lb_lnC*N1s; lb_lnhf; lb_lnk*[N1s;N1s]; lb_lnC*N1s; lb_lnkappaT
 ub = [ub_lnk*N1s; ub_lnC*N1s; ub_lnhf; ub_lnk*[N1s;N1s]; ub_lnC*N1s; ub_lnkappaT; ub_lnell*ones(5,1); ub_O*ones(15,1)];
 
 [x,fval,exitflag,output,lambda] = fmincon( ...
-    @(x) obj_fun(x, []), x0, [], [], [], [], lb, ub, nonlcon, options);
+    @(x) obj_fun(x, []), x0, [], [], [], [], [], [], nonlcon, options);
 
 if exitflag < 1
     gradM = NaN;
