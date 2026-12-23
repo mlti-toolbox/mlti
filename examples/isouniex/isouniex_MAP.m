@@ -167,9 +167,9 @@ err = [];
 constraint_err = [];
 
 % normalize x0
-% for i = 0:4
-%     x0([43+i,48+i,53+i]) = x0([43+i,48+i,53+i])/norm(x0([43+i,48+i,53+i]));
-% end
+for i = 0:4
+    x0([43+i,48+i,53+i]) = x0([43+i,48+i,53+i])/norm(x0([43+i,48+i,53+i]));
+end
 
 lb_lnk = -1.51; ub_lnk = 6.93;
 lb_lnC = -0.387; ub_lnC = 2.01;
@@ -182,7 +182,7 @@ lb = [lb_lnk*N1s; lb_lnC*N1s; lb_lnhf; lb_lnk*[N1s;N1s]; lb_lnC*N1s; lb_lnkappaT
 ub = [ub_lnk*N1s; ub_lnC*N1s; ub_lnhf; ub_lnk*[N1s;N1s]; ub_lnC*N1s; ub_lnkappaT; ub_lnell*ones(5,1); ub_O*ones(15,1)];
 
 [x,fval,exitflag,output,lambda] = fmincon( ...
-    @(x) obj_fun(x, []), x0, [], [], [], [], [], [], nonlcon, options);
+    @(x) obj_fun(x, []), x0, [], [], [], [], lb, ub, nonlcon, options);
 
 if exitflag < 1
     gradM = NaN;
@@ -217,7 +217,7 @@ else
     end
     gradM = B'*grad(:);
 
-    if max(abs(gradM)) > 1 && datetime('now') < datetime(2026, 12, 20, 8, 0, 0)
+    if max(abs(gradM)) > 1 && datetime('now') < datetime(2026, 12, 24, 8, 0, 0)
         hessM = NaN;
     else
         % Calculating the hessian can take a long time.  Save beforehand.
