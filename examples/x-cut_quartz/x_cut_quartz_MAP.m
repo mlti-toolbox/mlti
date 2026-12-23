@@ -82,7 +82,9 @@ else
     % normalize x
     x(8:10) = x(8:10)/norm(x(8:10));
 
-    x_max = calculate_x_max(x(4), x(5), x(6), data.f, data.Xprobe);
+    for i = 1:numel(f)
+        x_max{i} = calculate_x_max(x(4), x(5), x(6), data.f, data.Xprobe);
+    end
     [fval, grad] = obj_fun(x, x_max);
     
     [~, Jc] = nonlcon_check(x);
@@ -204,7 +206,9 @@ function psi = nl_posterior(lnkf, lnCf, lnhf, lnks_perp, lnks_par, lnCs, lnkappa
     P = consts.P;
 
     if isempty(x_max)
-        x_max = calculate_x_max(lnks_perp, lnks_par, lnCs, f, Xprobe);
+        for i = 1:numel(f)
+            x_max{i} = calculate_x_max(lnks_perp, lnks_par, lnCs, f{i}, Xprobe(i,:));
+        end
     end
 
     %% LIKELIHOOD
@@ -214,9 +218,9 @@ function psi = nl_posterior(lnkf, lnCf, lnhf, lnks_perp, lnks_par, lnCs, lnkappa
         T0tilde = ForwardModel("iso", "uni", true).solve( ...
             {lnkf}, {}, lnCf, lnaf, logitRf, lnhf, ...
             {lnks_perp, lnks_par},  {Os1, Os2, Os3},  lnCs, lnas, logitRs, [], ...
-            lnRth, Sxx(i), Syy(i), Sxy(i), P, f, x_max, Nx, Xprobe(i,:) ...
+            lnRth, Sxx(i), Syy(i), Sxy(i), P, f{i}, x_max{i}, Nx, Xprobe(i,:) ...
         );
-        psi_nll{i} = nll_phase(data.mu(i,:,:,:), phase(T0tilde), exp(lnkappaT), data.kappa_mu(i,:,:,:), true);
+        psi_nll{i} = nll_phase(data.mu{i}, phase(T0tilde), exp(lnkappaT), data.kappa_mu{i}, true);
     end
     
     %% POSTERIOR
