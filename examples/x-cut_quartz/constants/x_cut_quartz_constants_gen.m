@@ -1,11 +1,11 @@
 clear; clc;
 
-[mu_lnkf, sigma_lnkf] = mode_S_2_mu_sigma(15, 30, 0.95);
-mu_lnks_perp = mu_lnkf; sigma_lnks_perp = sigma_lnkf;
-mu_lnks_par = mu_lnkf; sigma_lnks_par = sigma_lnkf;
-[mu_lnCf, sigma_lnCf] = mode_S_2_mu_sigma(2.25, 2.5, 0.95);
-mu_lnCs = mu_lnCf; sigma_lnCs = sigma_lnCf;
-[mu_lnhf, sigma_lnhf] = mode_S_2_mu_sigma(0.08, 1.11, 0.95);
+[mu_lnkf, sigma_lnkf] = mode_S_2_mu_sigma(315/sqrt(3), sqrt(3), 0.95);
+[mu_lnks_perp, sigma_lnks_perp] = mode_S_2_mu_sigma(15, 30, 0.95);
+mu_lnks_par = mu_lnks_perp; sigma_lnks_par = sigma_lnks_perp;
+[mu_lnCf, sigma_lnCf] = mode_S_2_mu_sigma(2.49, 1.1, 0.95);
+[mu_lnCs, sigma_lnCs] = mode_S_2_mu_sigma(2.25, 2.5, 0.95);
+[mu_lnhf, sigma_lnhf] = mode_S_2_mu_sigma(0.115, 1.1, 0.95);
 [mu_lnsigmaT, sigma_lnsigmaT] = mode_S_2_mu_sigma(deg2rad(1), 10, 0.95);
 mu_lnkappaT = -2*mu_lnsigmaT; sigma_lnkappaT = 2*sigma_lnsigmaT;
 Qs = eye(3);
