@@ -208,8 +208,11 @@ else
     end
 
     try
+        max(abs(Jc*B), [], "all")
         assert(max(abs(Jc*B), [], "all") < 1e-8);
+        max(abs(B'*B-eye(52)), [], "all")
         assert(max(abs(B'*B-eye(52)), [], "all") < 1e-8);
+        max(abs(lam+lambda.eqnonlin))
         assert(max(abs(lam+lambda.eqnonlin)) < 1e-8);
         disp("PASS")
     catch exception

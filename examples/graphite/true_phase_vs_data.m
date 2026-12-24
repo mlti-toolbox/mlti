@@ -3,8 +3,8 @@ clear; clc; clf; hold on;
 data = load("graphite_data_stats.mat");
 results = load("results\graphite_MAP_results.mat");
 
-lnkf = log(200);
-lnCf = log(2.47);
+lnkf = results.x(1);
+lnCf = results.x(2);
 lnhf = results.x(3);
 lnks_perp = results.x(4);
 lnks_par = results.x(5);

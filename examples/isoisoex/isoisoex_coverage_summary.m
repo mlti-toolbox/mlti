@@ -1,4 +1,4 @@
-clear; clc; close all;
+clear; clc;
 
 true_params = load("true_params.mat");
 
@@ -6,7 +6,7 @@ true_params = load("true_params.mat");
 indx = [1:14,16:29];
 T = (300:100:900)';
 N = length(T);
-Nsamp = 1e4;z
+Nsamp = 1e4;
 
 % Store the smallest HDI interval of the following posteriors that contains
 % the true diffusivities
@@ -93,12 +93,17 @@ for trialNum = 1:100
 end
 
 %%
-figure; hold on; axis equal;
-plot([0;sort(Dfs_smallest_HDI_joint)*100], 0:100)
-plot([0;sort(Df_smallest_HDI_joint)*100], 0:100)
-plot([0;sort(Ds_smallest_HDI_joint)*100], 0:100)
-plot([zeros(1,N);sort(Df_smallest_HDI_ptws)*100], 0:100)
-plot([zeros(1,N);sort(Ds_smallest_HDI_ptws)*100], 0:100)
+colors = colororder;
+nexttile(2); hold on; axis equal;
+plot([0;sort(Dfs_smallest_HDI_joint)*100], 0:100, Color=colors(2,:), LineWidth=2)
+plot([0;sort(Df_smallest_HDI_joint)*100], 0:100, Color=colors(3,:), LineWidth=2)
+plot([0;sort(Ds_smallest_HDI_joint)*100], 0:100, Color=colors(1,:), LineWidth=2)
+plot([0,100],[0,100],'--k', LineWidth=2)
+xlim([0,100]); ylim([0,100])
+
+nexttile(4); hold on; axis equal;
+plot([zeros(1,N);sort(Df_smallest_HDI_ptws)*100], 0:100, Color=colors(3,:), LineWidth=1)
+plot([zeros(1,N);sort(Ds_smallest_HDI_ptws)*100], 0:100, Color=colors(1,:), LineWidth=1)
 plot([0,100],[0,100],'--k', LineWidth=2)
 xlim([0,100]); ylim([0,100])
 xlabel("HDI Level [\%]", Interpreter="latex")
