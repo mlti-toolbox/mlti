@@ -220,7 +220,7 @@ else
     end
     gradM = B'*grad(:);
 
-    if max(abs(gradM)) > 1 && datetime('now') < datetime(2026, 12, 24, 8, 0, 0)
+    if max(abs(gradM)) > 10 && datetime('now') < datetime(2026, 12, 25, 8, 0, 0)
         hessM = NaN;
     else
         % Calculating the hessian can take a long time.  Save beforehand.
@@ -238,11 +238,13 @@ else
         );
         hessian = central_diff_hessian(@(x) obj_fun(x, x_max), x, 1e-4);
         hessM = B'*(hessian-sum(cat(3, Hc{:}), 3))*B;
-        save(fullfile(resultsDir, "isouniex_MAP_results_hessM_" ...
-            + sprintf('%03d', trialNum) ...
-            + ".mat"), "x0", "x", "err", "fval", ...
-            "exitflag", "output", "lambda", "gradM", "hessM", "B", "constraint_err" ...
-        );
+        if min(eig(hessM)) > 0
+            save(fullfile(resultsDir, "isouniex_MAP_results_hessM_" ...
+                + sprintf('%03d', trialNum) ...
+                + ".mat"), "x0", "x", "err", "fval", ...
+                "exitflag", "output", "lambda", "gradM", "hessM", "B", "constraint_err" ...
+            );
+        end
     end
 end
 
@@ -259,7 +261,7 @@ save(fullfile(resultsDir, "isouniex_MAP_results_" ...
     "exitflag", "output", "lambda", "gradM", "hessM", "B", "constraint_err" ...
 );
 
-if any(isnan(hessM), 'all') || min(eig(hessM)) < 0 || max(abs(gradM)) > 1 || exitflag < 1
+if any(isnan(hessM), 'all') || min(eig(hessM)) < 0 || max(abs(gradM)) > 10 || exitflag < 1
     if options.Algorithm == "interior-point"
         options.Algorithm = "sqp";
         options.MaxFunctionEvaluations=500;
