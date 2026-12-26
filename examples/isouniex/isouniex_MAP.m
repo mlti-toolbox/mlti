@@ -206,7 +206,6 @@ else
        Hc{i+1} = zeros(57,57);
        Hc{i+1}([43+i,48+i,53+i],[43+i,48+i,53+i]) = 2*lam(i+1)*eye(3);
     end
-
     try
         max(abs(Jc*B), [], "all")
         assert(max(abs(Jc*B), [], "all") < 1e-8);
@@ -215,12 +214,14 @@ else
         max(abs(lam+lambda.eqnonlin))
         assert(max(abs(lam+lambda.eqnonlin)) < 1e-8);
         disp("PASS")
+        test_results = true;
     catch exception
         disp("FAIL")
+        test_results = false;
     end
     gradM = B'*grad(:);
 
-    if max(abs(gradM)) > 10 && datetime('now') < datetime(2026, 12, 25, 8, 0, 0)
+    if ~test_results || (max(abs(gradM)) > 10 && datetime('now') < datetime(2026, 12, 25, 8, 0, 0))
         hessM = NaN;
     else
         % Calculating the hessian can take a long time.  Save beforehand.
