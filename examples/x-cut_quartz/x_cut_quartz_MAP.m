@@ -82,8 +82,8 @@ else
     % normalize x
     x(8:10) = x(8:10)/norm(x(8:10));
 
-    for i = 1:numel(f)
-        x_max{i} = calculate_x_max(x(4), x(5), x(6), data.f, data.Xprobe);
+    for i = 1:numel(data.f)
+        x_max{i} = calculate_x_max(x(4), x(5), x(6), data.f{i}, data.Xprobe(i,:));
     end
     [fval, grad] = obj_fun(x, x_max);
     
