@@ -1,5 +1,6 @@
 function graphite_MAP(x0, options)
 data = load("graphite_data_stats.mat");
+data.Xprobe = [data.Xprobe(:,1), -data.Xprobe(:,2)];
 
 checkpointDir = "checkpoints";
 if ~exist(checkpointDir, 'dir')
