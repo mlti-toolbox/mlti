@@ -59,6 +59,8 @@ nonlcon_check = @(x) format4optim( ...
 
 err = NaN;
 constraint_err = NaN;
+
+x0(8:10) = x0(8:10)/norm(x0(8:10));
 [x,fval,exitflag,output,lambda] = fmincon( ...
     @(x) obj_fun(x, []), x0, [], [], [], [], [], [], nonlcon, options);
 
