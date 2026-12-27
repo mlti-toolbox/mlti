@@ -30,7 +30,7 @@ if nargin < 1 || isempty(x0)
     x0 = [lnkf; lnCf; lnhf; lnks_perp; lnks_par; lnCs; lnkappaT; Os1; Os2; Os3];
 end
 
-% x0(8:10) = x0(8:10) / norm(x0(8:10));
+x0(8:10) = x0(8:10) / norm(x0(8:10));
 
 if nargin < 2 || isempty(options)
     options = optimoptions("fmincon", Display="iter-detailed", ...
@@ -139,7 +139,7 @@ function x_max = calculate_x_max(lnks_perp, lnks_par, lnCs, f, Xprobe)
     Ds_perp = exp(get_val(lnks_perp)-get_val(lnCs)); % mm^2/s
     Ds_par = exp(get_val(lnks_par)-get_val(lnCs)); % mm^2/s
     Lths = sqrt(reshape(max(Ds_perp, Ds_par),1,1,[]) ./ pi ./ reshape(f,1,1,1,1,[])); % um
-    x_max = max(5*max(sqrt(sum(Xprobe.^2, 2))), 2*Lths);
+    x_max = max(10*max(sqrt(sum(Xprobe.^2, 2))), 2*Lths);
 end
 
 function psi = nl_posterior(lnkf, lnCf, lnhf, lnks_perp, lnks_par, lnCs, lnkappaT, Os1, Os2, Os3, data, x_max)
