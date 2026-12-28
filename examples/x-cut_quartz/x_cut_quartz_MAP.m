@@ -56,13 +56,23 @@ nonlcon_check = @(x) format4optim( ...
     x ...
 );
 
+lb_lnk = -1.51; ub_lnk = 6.93;
+lb_lnC = -0.387; ub_lnC = 2.01;
+lb_lnhf = -2.02; ub_lnhf = -1.84;
+lb_lnkappaT = -4.26; ub_lnkappaT = 10.7;
+lb_lnell = 0; ub_lnell = 10;
+lb_O = -5; ub_O = 5;
+N1s = ones(N,1);
+lb = [lb_lnk*N1s; lb_lnC*N1s; lb_lnhf; lb_lnk*[N1s;N1s]; lb_lnC*N1s; lb_lnkappaT; lb_lnell*ones(5,1); lb_O*ones(15,1)];
+ub = [ub_lnk*N1s; ub_lnC*N1s; ub_lnhf; ub_lnk*[N1s;N1s]; ub_lnC*N1s; ub_lnkappaT; ub_lnell*ones(5,1); ub_O*ones(15,1)];
+
 % x_max = calculate_x_max(x0(4), x0(5), x0(6), data.f, data.Xprobe);
 % [~, err] = checkGradients(@(x) obj_fun(x, x_max), x0, options, "Display","on");
 % [~, constraint_err] = checkGradients(nonlcon_check, x0, options, "Display","on");
 err = NaN;
 constraint_err = NaN;
 [x,fval,exitflag,output,lambda] = fmincon( ...
-    @(x) obj_fun(x, []), x0, [], [], [], [], [], [], nonlcon, options);
+    @(x) obj_fun(x, []), x0, [], [], [], [], lb, ub, nonlcon, options);
 
 save(fullfile(checkpointDir, "x-cut_quartz_MAP_results_" ...
     + string(datetime("now", Format="uuuuMMdd'T'HHmmss")) ...
@@ -106,11 +116,18 @@ else
     end
     gradM = B'*grad(:);
 
-    if ~isequal(x, x0) && max(abs(gradM)) > 1e-2 && datetime('now') < datetime(2026, 11, 27, 8, 0, 0)
+    if ~isequal(x, x0) && max(abs(gradM)) > 1 && datetime('now') < datetime(2026, 12, 29, 8, 0, 0)
         hessM = NaN;
     else
         hessian = central_diff_hessian(@(x) obj_fun(x, x_max), x, 1e-4);
         hessM = B'*(hessian-Hc)*B;
+        if min(eig(hessM)) > 0
+            save(fullfile(checkpointDir, "x-cut_quartz_MAP_results_hessM_" ...
+                + string(datetime("now", Format="uuuuMMdd'T'HHmmss")) ...
+                + ".mat"), "x0", "x", "err", "fval", ...
+                "exitflag", "output", "lambda", "gradM", "hessM", "B", "constraint_err" ...
+            );
+        end
     end
 end
 
