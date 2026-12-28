@@ -245,6 +245,7 @@ else
                 + ".mat"), "x0", "x", "err", "fval", ...
                 "exitflag", "output", "lambda", "gradM", "hessM", "B", "constraint_err" ...
             );
+            return;
         end
     end
 end

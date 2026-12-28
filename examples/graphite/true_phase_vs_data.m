@@ -14,7 +14,7 @@ Os2 = results.x(9);
 Os3 = results.x(10);
 
 x_max = calculate_x_max(lnks_perp, lnks_par, lnCs, data.f, data.Xprobe);
-Nx = 256;
+Nx = 160;
 consts = load("examples\graphite\constants\graphite_constants.mat");
 % OTHER DETERMINISTIC PARAMS
 lnaf = consts.lnaf;
