@@ -1,6 +1,5 @@
 function x_cut_quartz_MAP(x0, options)
 data = load("x-cut_quartz_data_stats_Dec21.mat");
-N = numel(data.T);
 
 checkpointDir = "checkpoints";
 if ~exist(checkpointDir, 'dir')
@@ -63,9 +62,8 @@ lb_lnhf = -2.02; ub_lnhf = -1.84;
 lb_lnkappaT = -4.26; ub_lnkappaT = 10.7;
 lb_lnell = 0; ub_lnell = 10;
 lb_O = -5; ub_O = 5;
-N1s = ones(N,1);
-lb = [lb_lnk*N1s; lb_lnC*N1s; lb_lnhf; lb_lnk*[N1s;N1s]; lb_lnC*N1s; lb_lnkappaT; lb_lnell*ones(5,1); lb_O*ones(15,1)];
-ub = [ub_lnk*N1s; ub_lnC*N1s; ub_lnhf; ub_lnk*[N1s;N1s]; ub_lnC*N1s; ub_lnkappaT; ub_lnell*ones(5,1); ub_O*ones(15,1)];
+lb = [lb_lnk; lb_lnC; lb_lnhf; lb_lnk; lb_lnC; lb_lnkappaT; lb_lnell*ones(5,1); lb_O*ones(15,1)];
+ub = [ub_lnk; ub_lnC; ub_lnhf; ub_lnk; ub_lnC; ub_lnkappaT; ub_lnell*ones(5,1); ub_O*ones(15,1)];
 
 % x_max = calculate_x_max(x0(4), x0(5), x0(6), data.f, data.Xprobe);
 % [~, err] = checkGradients(@(x) obj_fun(x, x_max), x0, options, "Display","on");
