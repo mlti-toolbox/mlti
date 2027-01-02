@@ -161,7 +161,7 @@ nonlcon_check = @(x) format4optim( ...
     @(xi) hyper_sphere(xi(29:33), xi(34:38), xi(39:43)), ...
     x ...
 );
-% x_max = calculate_x_max(x0(16:22), x0(23:29), x0(30:36), data.f, data.Xprobe);
+x_max = calculate_x_max(x0(16:22), x0(23:29), x0(30:36), data.f, data.Xprobe);
 % [~, err] = checkGradients(@(x) obj_fun(x, x_max), x0, options, "Display","on");
 % [~, constraint_err] = checkGradients(nonlcon_check, x0, options, "Display","on");
 err = [];
@@ -183,7 +183,7 @@ constraint_err = [];
 % ub = [ub_lnk*N1s; ub_lnC*N1s; ub_lnhf; ub_lnk*[N1s;N1s]; ub_lnC*N1s; ub_lnkappaT; ub_lnell*ones(5,1); ub_O*ones(15,1)];
 
 [x,fval,exitflag,output,lambda] = fmincon( ...
-    @(x) obj_fun(x, []), x0, [], [], [], [], [], [], nonlcon, options);
+    @(x) obj_fun(x, x_max), x0, [], [], [], [], [], [], nonlcon, options);
 
 if exitflag < 1
     gradM = NaN;
