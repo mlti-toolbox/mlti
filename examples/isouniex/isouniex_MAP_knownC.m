@@ -220,7 +220,7 @@ else
         disp("FAIL")
     end
     gradM = B'*grad(:);
-    hessian = central_diff_hessian(@(x) obj_fun(x, x_max), x, 1e-4);
+    hessian = central_diff_hessian(@(x) obj_fun(x, x_max), x, 1e-5);
     hessM = B'*(hessian-sum(cat(3, Hc{:}), 3))*B;
 end
 x = [x(1:7); ...
